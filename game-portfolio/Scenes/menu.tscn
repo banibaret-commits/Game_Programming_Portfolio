@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bk06fkhdrujn1"]
 
-[ext_resource type="Script" uid="uid://bbipp3hdnc1us" path="res://Scenes/menu.gd" id="1_6swd7"]
+[ext_resource type="Script" uid="uid://bbipp3hdnc1us" path="res://Scripts/menu.gd" id="1_6swd7"]
 [ext_resource type="Texture2D" uid="uid://l1dsyp70lqpq" path="res://Assets/Menu/New free backgrounds part1/background 2/1.png" id="1_wwsa2"]
 [ext_resource type="Texture2D" uid="uid://mp7v2ttfbn0m" path="res://Assets/Menu/New free backgrounds part1/background 2/2.png" id="2_jsrd8"]
 [ext_resource type="Texture2D" uid="uid://dyocg3yxfxxnx" path="res://Assets/Menu/New free backgrounds part1/background 2/3.png" id="3_wbdvm"]
@@ -9,19 +9,32 @@
 [ext_resource type="FontFile" uid="uid://b3avmjd1worfv" path="res://Assets/Menu/Pixeloid_Font_1_0 (1)/OpenType (.otf)/PixeloidSans-Bold.otf" id="6_wbdvm"]
 [ext_resource type="FontFile" uid="uid://cwf8rcnml0rvq" path="res://Assets/Menu/Pixeloid_Font_1_0 (1)/OpenType (.otf)/PixeloidSans.otf" id="7_q3rjx"]
 [ext_resource type="AudioStream" uid="uid://s12uqk62mk1f" path="res://Assets/Menu/COLORALPHA 50 Menu Interface SFX/WAV/MI_SFX 29.wav" id="9_6swd7"]
+[ext_resource type="Texture2D" uid="uid://ct3ukpi8xqt7w" path="res://images/Screenshot 2026-11-01 182758.png" id="10_23t3j"]
+[ext_resource type="Theme" uid="uid://dlo3x327pjn4m" path="res://Themes/Button.tres" id="11_5ti5v"]
+[ext_resource type="FontFile" uid="uid://bgphw5pyhots5" path="res://Assets/Menu/Pixeloid_Font_1_0 (1)/Web Open Font Format (.woff)/PixeloidSans-Bold.woff2" id="12_5ti5v"]
+[ext_resource type="Texture2D" uid="uid://c08j3vedmtuva" path="res://images/Screenshot 2026-12-14 122251.png" id="14_8ph6h"]
+[ext_resource type="Texture2D" uid="uid://ct23ivtnawp4a" path="res://images/Screenshot 2026-12-14 124718.png" id="15_5ti5v"]
 
 [sub_resource type="Theme" id="Theme_0nfyp"]
 Label/colors/font_shadow_color = Color(0.9989471, 0.4058072, 0.52094066, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_23t3j"]
+bg_color = Color(0.73333335, 0.9254902, 0.63529414, 0.68235296)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hd34f"]
-bg_color = Color(0, 0.61960787, 0.2509804, 0.79607844)
+bg_color = Color(0.8085236, 0.94953173, 0.73895365, 0.5411765)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nrw4g"]
-bg_color = Color(0.9607843, 0.2, 0.49411765, 0.5647059)
+bg_color = Color(0.73333335, 0.9254902, 0.63529414, 0.68235296)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ph6h"]
+bg_color = Color(0.73333335, 0.9254902, 0.63529414, 0.68235296)
 
 [sub_resource type="Theme" id="Theme_ofgdy"]
+Button/styles/hover = SubResource("StyleBoxFlat_23t3j")
 Button/styles/hover_pressed = SubResource("StyleBoxFlat_hd34f")
 Button/styles/normal = SubResource("StyleBoxFlat_nrw4g")
+Button/styles/pressed = SubResource("StyleBoxFlat_8ph6h")
 
 [node name="Menu" type="Node2D" unique_id=112997396]
 script = ExtResource("1_6swd7")
@@ -93,10 +106,10 @@ theme_override_font_sizes/font_size = 20
 text = "MADE BY ELISHA LUKIBI"
 
 [node name="ExitButton" type="Button" parent="." unique_id=804173042]
-offset_left = 978.0
-offset_top = 22.0
-offset_right = 1122.0
-offset_bottom = 65.0
+offset_left = 1013.0
+offset_top = 8.0
+offset_right = 1143.0
+offset_bottom = 49.0
 offset_transform_enabled = true
 theme = SubResource("Theme_ofgdy")
 theme_override_colors/font_color = Color(0.4205758, 0.92644745, 0.26149434, 1)
@@ -112,4 +125,217 @@ position = Vector2(-978, -22)
 stream = ExtResource("9_6swd7")
 volume_db = 10.0
 
+[node name="Games" type="Control" parent="." unique_id=858829476]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 40.0
+offset_top = 105.0
+offset_right = 1110.0
+offset_bottom = 630.0
+mouse_filter = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Games" unique_id=496621351]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="GameList" type="VBoxContainer" parent="Games/ScrollContainer" unique_id=1290787874]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_constants/separation = 22
+
+[node name="Obstacle" type="PanelContainer" parent="Games/ScrollContainer/GameList" unique_id=269960672]
+custom_minimum_size = Vector2(0, 250)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ContentRow" type="HBoxContainer" parent="Games/ScrollContainer/GameList/Obstacle" unique_id=702176713]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="TextureRect" type="TextureRect" parent="Games/ScrollContainer/GameList/Obstacle/ContentRow" unique_id=502969783]
+custom_minimum_size = Vector2(346, 231)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("10_23t3j")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MarginContainer" type="MarginContainer" parent="Games/ScrollContainer/GameList/Obstacle/ContentRow" unique_id=1729934661]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Games/ScrollContainer/GameList/Obstacle/ContentRow/MarginContainer" unique_id=1872287159]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Label" type="Label" parent="Games/ScrollContainer/GameList/Obstacle/ContentRow/MarginContainer/VBoxContainer" unique_id=711350357]
+layout_mode = 2
+theme = ExtResource("11_5ti5v")
+theme_override_colors/font_color = Color(0.5443319, 0.65753525, 1, 1)
+theme_override_colors/font_outline_color = Color(10.249296, 13.407127, 18.101604, 1)
+theme_override_fonts/font = ExtResource("12_5ti5v")
+text = "COZY OBSTACLE CORSE"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="Games/ScrollContainer/GameList/Obstacle/ContentRow/MarginContainer/VBoxContainer" unique_id=1389258469]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("11_5ti5v")
+text = "Guide our brave hero across floating platforms and moving hazards! Built in Godot to showcase third-person controls, state machines, and respawn mechanics."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Button" type="Button" parent="Games/ScrollContainer/GameList/Obstacle/ContentRow/MarginContainer/VBoxContainer" unique_id=756054762]
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("11_5ti5v")
+theme_override_font_sizes/font_size = 25
+text = "PLAY"
+
+[node name="World" type="PanelContainer" parent="Games/ScrollContainer/GameList" unique_id=583115015]
+custom_minimum_size = Vector2(0, 250)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ContentRow" type="HBoxContainer" parent="Games/ScrollContainer/GameList/World" unique_id=1310363505]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="TextureRect" type="TextureRect" parent="Games/ScrollContainer/GameList/World/ContentRow" unique_id=1675115521]
+custom_minimum_size = Vector2(346, 231)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("14_8ph6h")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MarginContainer" type="MarginContainer" parent="Games/ScrollContainer/GameList/World/ContentRow" unique_id=1868083133]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Games/ScrollContainer/GameList/World/ContentRow/MarginContainer" unique_id=842955038]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Label" type="Label" parent="Games/ScrollContainer/GameList/World/ContentRow/MarginContainer/VBoxContainer" unique_id=332812653]
+layout_mode = 2
+theme = ExtResource("11_5ti5v")
+theme_override_colors/font_color = Color(0.5443319, 0.65753525, 1, 1)
+theme_override_colors/font_outline_color = Color(10.249296, 13.407127, 18.101604, 1)
+theme_override_fonts/font = ExtResource("12_5ti5v")
+text = "THE LAND OF THE UNKNOWN"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="Games/ScrollContainer/GameList/World/ContentRow/MarginContainer/VBoxContainer" unique_id=1924548399]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("11_5ti5v")
+text = "Wander through a peaceful, mysterious land filled with quiet forests, hidden paths, and beautiful scenery. Take your time, explore, and enjoy the unknown."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Button" type="Button" parent="Games/ScrollContainer/GameList/World/ContentRow/MarginContainer/VBoxContainer" unique_id=1362218972]
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("11_5ti5v")
+theme_override_font_sizes/font_size = 25
+text = "PLAY"
+
+[node name="Hide and get out" type="PanelContainer" parent="Games/ScrollContainer/GameList" unique_id=73723567]
+custom_minimum_size = Vector2(0, 250)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ContentRow" type="HBoxContainer" parent="Games/ScrollContainer/GameList/Hide and get out" unique_id=113513783]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="TextureRect" type="TextureRect" parent="Games/ScrollContainer/GameList/Hide and get out/ContentRow" unique_id=1820420188]
+custom_minimum_size = Vector2(346, 231)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("15_5ti5v")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MarginContainer" type="MarginContainer" parent="Games/ScrollContainer/GameList/Hide and get out/ContentRow" unique_id=1886837483]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Games/ScrollContainer/GameList/Hide and get out/ContentRow/MarginContainer" unique_id=1372849229]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Label" type="Label" parent="Games/ScrollContainer/GameList/Hide and get out/ContentRow/MarginContainer/VBoxContainer" unique_id=107499781]
+layout_mode = 2
+theme = ExtResource("11_5ti5v")
+theme_override_colors/font_color = Color(0.5443319, 0.65753525, 1, 1)
+theme_override_colors/font_outline_color = Color(10.249296, 13.407127, 18.101604, 1)
+theme_override_fonts/font = ExtResource("12_5ti5v")
+text = "HIDE AND GET OUT"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="Games/ScrollContainer/GameList/Hide and get out/ContentRow/MarginContainer/VBoxContainer" unique_id=589309908]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("11_5ti5v")
+text = "Escape the hunter’s three-storey house by solving puzzles, finding keys, and following Lily, a friendly ghost, to randomized safe zones while avoiding the hunter."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Button" type="Button" parent="Games/ScrollContainer/GameList/Hide and get out/ContentRow/MarginContainer/VBoxContainer" unique_id=9415091]
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("11_5ti5v")
+theme_override_font_sizes/font_size = 25
+text = "PLAY"
+
+[node name="Label3" type="Label" parent="Games/ScrollContainer/GameList/Hide and get out/ContentRow/MarginContainer/VBoxContainer" unique_id=270901573]
+layout_mode = 2
+theme = ExtResource("11_5ti5v")
+theme_override_colors/font_color = Color(0.039269976, 0.8850266, 0.66194206, 1)
+theme_override_colors/font_outline_color = Color(10.249296, 13.407127, 18.101604, 1)
+theme_override_fonts/font = ExtResource("12_5ti5v")
+text = "Made with Emmanuelle Isis, Mbeugmo Manekeu"
+horizontal_alignment = 1
+
 [connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="Games/ScrollContainer/GameList/Obstacle/ContentRow/MarginContainer/VBoxContainer/Button" to="." method="_on_obstacle_play_pressed"]
+[connection signal="pressed" from="Games/ScrollContainer/GameList/World/ContentRow/MarginContainer/VBoxContainer/Button" to="." method="_on_world_play_pressed"]
+[connection signal="pressed" from="Games/ScrollContainer/GameList/Hide and get out/ContentRow/MarginContainer/VBoxContainer/Button" to="." method="_on_hide_and_get_out_pressed"]

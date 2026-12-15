@@ -1,0 +1,28 @@
+[gd_resource type="Theme" format=3 uid="uid://cwjpnxuphyh4t"]
+
+[ext_resource type="FontFile" uid="uid://cfand4khlxfj4" path="res://Assets/Menu/Pixeloid_Font_1_0 (1)/TrueType (.ttf)/PixeloidSans.ttf" id="1_jeimc"]
+[ext_resource type="FontFile" uid="uid://b5x7kg5ueqeyt" path="res://Assets/Menu/Pixeloid_Font_1_0 (1)/TrueType (.ttf)/PixeloidSans-Bold.ttf" id="1_plvhy"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d77ms"]
+bg_color = Color(0.4912114, 0.8317363, 0.9684264, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ti5v"]
+bg_color = Color(0.8442436, 0.58766705, 0.81953603, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dldpb"]
+bg_color = Color(0, 0.9385618, 0.6340211, 1)
+
+[resource]
+Button/colors/font_color = Color(0.3136941, 0.87317616, 0.8478022, 1)
+Button/colors/font_hover_color = Color(0.46609008, 0.70244724, 0.9411641, 1)
+Button/colors/font_hover_pressed_color = Color(1, 0.6607646, 0.77168626, 1)
+Button/colors/font_outline_color = Color(1, 1, 1, 1)
+Button/fonts/font = ExtResource("1_plvhy")
+Button/styles/hover = SubResource("StyleBoxFlat_d77ms")
+Button/styles/normal = SubResource("StyleBoxFlat_5ti5v")
+Button/styles/pressed = SubResource("StyleBoxFlat_dldpb")
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(18.540012, 0, 15.722855, 1)
+Label/constants/outline_size = 5
+Label/font_sizes/font_size = 20
+Label/fonts/font = ExtResource("1_jeimc")
